@@ -38,7 +38,9 @@ FBbt_00005106 = neuron => label :Neuron so this query has return type :Neuron :
 
 FBbt_00005106 that RO_0002131 some XXX.
 
-Sub
+In the case of SubClassOf X queries, the return type(s) = return type(s) of X.  Implementing this in Geppetto is important to maximizing possibilities for compound queries e.g.
+
+'glutamatergic neuron'  AND 'has_synaptic_terminal in 'fan shaped body'
 
 
 VFB 1 queries are specified [here](https://github.com/VirtualFlyBrain/VFB/blob/master/src/uk/ac/ed/vfb/web/WebQueryUtils.java#L28): 
