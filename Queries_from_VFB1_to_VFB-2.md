@@ -209,3 +209,8 @@ Edited version of java showing VFB2 versions in comments
 
 
 ```
+
+
+Cypher queries:
+
+From template: query for all registered painted domains.  Return type: Anatomy
