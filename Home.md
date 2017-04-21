@@ -36,7 +36,9 @@ e.g.
 
 FBbt_00005106 = neuron => label :Neuron so this query has return type :Neuron :
 
-FBbt_00005106 that RO_0002131 some XXX
+FBbt_00005106 that RO_0002131 some XXX.
+
+Sub
 
 
 VFB 1 queries are specified [here](https://github.com/VirtualFlyBrain/VFB/blob/master/src/uk/ac/ed/vfb/web/WebQueryUtils.java#L28): 
@@ -48,6 +50,7 @@ Edited version of java showing VFB2 versions in comments
 // Applicable to: :Class  
 		ad.put("subclass", new String[]{"subclass", "Subclasses of ","subclass&XXX"});
 // New		ad.put("subclass", new String[]{"subclass", "Types of ","subclass&XXX"});  
+// Geppetto Return Type - inherits the types (Neo4j node Labels) of the query term (XXX).
 
 // Applicable to: Class:Anatomy  
 		ad.put("parts",
@@ -55,7 +58,7 @@ Edited version of java showing VFB2 versions in comments
 				"subclass&BFO_0000050 some XXX"
 		});
 
-// Applicable to: Class:Synaptic_neuropil; Return: :Neuron
+// Applicable to: Class:Synaptic_neuropil or Class:Ganglion; Return: :Neuron
 		ad.put("found",
 				new String[]{"found in", "Neurons with some part in ",
 				"subclass&FBbt_00005106 that RO_0002131 some XXX"
@@ -104,11 +107,34 @@ Edited version of java showing VFB2 versions in comments
 
 		//Lineage clones
 
-// Applicable to: Class:Clone
-		ad.put("component_neuron",
-				new String[]{"components", "Components of ",
-				"subclass&BFO_0000050 some XXX"
-		});
+// OLD - redundant with query on :Anatomy
+//		ad.put("component_neuron",
+//				new String[]{"components", "Components of ",
+//				"subclass&BFO_0000050 some XXX"
+//		});
+
+// NEW
+// Applicable to: Class:Clone OR Class:Expression_pattern Return type: Cell
+//		ad.put("component_neuron",
+//				new String[]{"components", "Component cells of ",
+//				"subclassFBbt_00007002& that BFO_0000050 some XXX"
+//		});
+
+// Applicable to: Class:Clone OR Class:Expression_pattern Return type: Neuron
+//		ad.put("component_neuron",
+//				new String[]{"components", "Component neurons of ",
+//				"subclass&FBbt_00005106 that BFO_0000050 some XXX"
+//		});
+
+// NEW
+// Applicable to: Class:Neuroblast OR Class:GMC Return type: Neuron
+//		ad.put("",
+//				new String[]{"", "Develops from ",
+//				"subclass&FBbt_00005106 that BFO_0000050 some XXX"
+//		});
+
+
+
 
 // The following all have the same pre-query to be used before a query across annotations (expression/phenotype).
 //  To be revisited in 
@@ -132,35 +158,51 @@ Edited version of java showing VFB2 versions in comments
 				"subclass&FBbt_00007002 that RO_0002131 some XXX"
 
 
-		});
-		ad.put("multiquery",
-				new String[]{"multi-leg ", "Multi-leg query ",
-				"we do not need expresssion here, refer to OntQuery class"
-		});
 
+
+// OLD
 		//Cluster of Individuals that overlap some X, clustered by shape
-		ad.put("cluster_found",
-				new String[]{"found in", "Neurons with some part in XXX, clustered by shape",
-		//		"individual&'exemplar_of' some ('cluster' that 'has_exemplar' some ('neuron' that 'overlaps' some X))"
-				"individual&c099d9d6-4ef3-11e3-9da7-b1ad5291e0b0 some (VFB_10000005 that C888C3DB-AEFA-447F-BD4C-858DFE33DBE7 some (FBbt_00005106 that RO_0002131 some XXX))"
-		});
+//		ad.put("cluster_found",
+//				new String[]{"found in", "Neurons with some part in XXX, clustered by shape",
+		//		"individual&'exemplar_of' some ('cluster' that 'has_exemplar' some ('neuron' that // 'overlaps' some X))"
+// 				"individual&c099d9d6-4ef3-11e3-9da7-b1ad5291e0b0 some (VFB_10000005 that C888C3DB-AEFA-447F-BD4C-858DFE33DBE7 some (FBbt_00005106 that RO_0002131 some XXX))"
+// 		});
 
+// NEW 
+// Applicable to: Class:Synaptic_neuropil OR Class:Neuron_projection_bundle OR Class:Ganglion 
+// ;  Return type = Cluster
+// cluster that has_exemplar some (neuron that overlaps some 'medial antennal lobe tract')
+//		ad.put("cluster_found",
+//				new String[]{"found in", "Neurons with some part in XXX, clustered by shape",
+		//		"individual&'exemplar_of' some ('cluster' that 'has_exemplar' some ('neuron' that // 'overlaps' some X))"
+// 				"individual&VFB_10000005 that C888C3DB-AEFA-447F-BD4C-858DFE33DBE7 some (FBbt_00005106 that RO_0002131 some XXX)"
+// 		});
+
+
+// Applicable to: Class:Synaptic_neuropil OR Class:Neuron_projection_bundle OR Class:Ganglion 
+// ;  Return type = Neuron
 		//Cluster of Individuals that overlap some X - unclustered
 		ad.put("ind_neuron_overlap",
 				new String[]{"found in", "Images of neurons with some part in XXX",
 		//		"individual&'neuron' that 'overlaps' some X"
 				"individual&FBbt_00005106 that RO_0002131 some XXX"
 		});
-		//Individual members of a cluster - queries by cluster exemplar name
-		ad.put("neuron_found",
-				new String[]{"found in", "Neurons with shape similar to XXX ",
-		//		"individual&'member_of' some ('has_exemplar' value X)"
-				"individual&RO_0002350 some (C888C3DB-AEFA-447F-BD4C-858DFE33DBE7 value XXX)"
-		});
-		ad.put("exemplar_neuron",
-				new String[]{"exemplar neurons", "Examples of XXX",  // Misuse of term exemplar...
-				"individual&XXX"
-		});
+
+// Superseded by Cypher:
+// Individual members of a cluster - queries by cluster exemplar name
+//		ad.put("neuron_found",
+//				new String[]{"found in", "Neurons with shape similar to XXX ",
+//		//		"individual&'member_of' some ('has_exemplar' value X)"
+//				"individual&RO_0002350 some (C888C3DB-AEFA-447F-BD4C-858DFE33DBE7 value XXX)"
+//		});
+
+
+
+// Superseded by Cypher query
+//		ad.put("exemplar_neuron",
+//				new String[]{"exemplar neurons", "Examples of XXX",  // Misuse of term exemplar...
+//				"individual&XXX"
+//		});
 
 
 
