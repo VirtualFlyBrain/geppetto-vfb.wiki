@@ -10,9 +10,9 @@
   * [[Data source|data_source]]
 
 * VFB2 Results pages
-  * [[Generic anatomical class|Generic_anatomical_class]]
-  * [[Generic anatomical individual|Generic anatomical individual]]
-  * [[Clusters|Clusters]]
+  * [[Generic anatomical class|Generic_anatomical_class_results]]
+  * [[Generic anatomical individual|Generic anatomical individual_results]]
+  * [[Clusters|Cluster_results]]
   * [[NBLAST results page|NBLAST_results_page]] (Also used for cluster members)
   * Expression (may fit generic anatomical class)
   * Phenotype
