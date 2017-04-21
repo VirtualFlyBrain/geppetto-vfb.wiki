@@ -9,9 +9,9 @@
   * [[Painted domain|painted_domain_term_info]]
   * [[Data source|data_source]]
 
-* [VFB2 Results pages]()
- * Generic anatomical class
- * Generic anatomical individual
- * Clusters
- * Expression (may fit generic anatomical class)
- * Phenotype
+* VFB2 Results pages
+  * [[Generic anatomical class|Generic_anatomical_class]]
+  * [[Generic anatomical individual|Generic anatomical individual]]
+  * [[Clusters|Clusters]]
+  * Expression (may fit generic anatomical class)
+  * Phenotype
