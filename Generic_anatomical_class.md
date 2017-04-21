@@ -1,15 +1,19 @@
 ## Generic anatomical class results pages
 
+### Table
+
 | *Name* | *Description* | *Gross type* | *Image* |
 |---|---|---|---|
 | [Official name]()(syn, syn) | description ([microref](), [microref]()   | Gross types* (+parent types?)  | Thumbnail carousel** |
 
-Gross types come from Geppetto types / Neo4J labels.  A JSON file maps between Gross Type names and 
+\* Gross types come from Geppetto types / Neo4J labels.  A JSON file maps between Gross Type names and 
 ontology (FBbt) classes.  This file should also mark Gross Types which are relevant to display here (Neuron may be too general; 'glutamatergic neuron' or 'sensory neuron' would be useful to see.)  TBD: Should we ever take into account hierarchy/redundancy  - probably too complex...)
-
 TODO: Mapping currently lives in a Python script. This needs to be split out to a separate JSON file.
 
-## Cypher to populate
+\** Loads limited number neurons.
+
+
+### Cypher to populate
 QUERY STATUS: TESTED, WORKS
 
 TBA: Needs to pull back template, but waiting on tweaks to schema.
@@ -30,4 +34,3 @@ pubs, inds[1..6] AS inds
 ```
 
 
-** Loads limited number neurons.
