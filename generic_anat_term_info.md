@@ -6,6 +6,18 @@ Current (21/04/2017)
 
 TODO: Add Permalink icon using VFB URL for FBbt term.
 
+## New ordering:
+
+* Name: fubar (fbbt_1234567)  (all on one line)
+* Alt_names: barfu (microref), BARFUS (microref) - comma separate (microrefs link down to ref list). Hover-over => scope
+* Examples
+* Types
+* Relationships
+* Queries
+* Description
+* References 
+* Linkouts
+
 
 
 
