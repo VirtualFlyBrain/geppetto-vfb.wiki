@@ -1,6 +1,6 @@
 ## VFB2 Spec
 
-* [Queries from VFB1 to VFB2](https://github.com/VirtualFlyBrain/geppetto-vfb/wiki/Queries_from_VFB1_to_VFB-2)
+* [OWL Queries - from VFB1 to VFB2](https://github.com/VirtualFlyBrain/geppetto-vfb/wiki/Queries_from_VFB1_to_VFB-2)
 * [VFB2 TermINFO](wiki/)
   * [[Generic Anatomical class|generic_anat_term_info]]
   * [[Expression pattern|expression_pattern_term_info]] (may fit generic anatomical class)
