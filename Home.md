@@ -14,5 +14,5 @@
   * [[Generic anatomical individual|Generic anatomical individual_results]]
   * [[Clusters|Cluster_results]]
   * [[NBLAST results page|NBLAST_results_page]] (Also used for cluster members)
-  * Expression (may fit generic anatomical class)
+  * [[Expression|Expression_results_page]] (similar to generic anatomical class ?)
   * Phenotype
