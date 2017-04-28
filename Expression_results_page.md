@@ -1,0 +1,1 @@
+Include stock column.  See https://github.com/VirtualFlyBrain/VFB_neo4j/issues/31
