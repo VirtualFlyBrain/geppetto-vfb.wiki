@@ -14,12 +14,13 @@ Anatomical Class TermInfo:
  -  Source: [Name of source - internal hyperlink] ; [External hyperlink icon](http://fontawesome.io/icon/external-link/) - hyperlinked to specific page of external source ; Licence if standard license use icon linked to external ref for license e.g. CC-BY-4.0 icon.  Otherwise link to bespoke license text in data_source TermInfo.
 
 ----- From here imported from Class ---
-* Types
 * Relationships
 * Queries
 * Description
 * References 
 * Linkouts
+
+NOTE: Parent classes of type should *NOT* be imported as displaying these is potentially confusing.
 
 
 
